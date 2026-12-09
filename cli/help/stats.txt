@@ -1,0 +1,5 @@
+usage: aero stats
+
+Show booking statistics.
+
+See 'aero help' for the list of all commands.

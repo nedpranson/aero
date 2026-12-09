@@ -1,0 +1,21 @@
+usage: aero <command> [options]
+
+Manage airline reservations.
+
+manage the fleet and schedule
+  aircraft                   Add, edit, remove, or search aircraft
+  flight                     Add a flight
+  passenger                  Add a passenger
+
+make and manage reservations
+  book                       Book a passenger onto a flight
+  cancel                     Cancel a reservation by its number
+  reservations               List all reservations
+
+reporting
+  stats                      Show booking statistics
+
+other
+  help                       Show this help
+
+See 'aero help <command>' to read about a specific command.

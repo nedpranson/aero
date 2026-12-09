@@ -1,0 +1,11 @@
+usage: aero cancel RESERVATION_NUMBER
+
+Cancel a reservation.
+
+arguments:
+  RESERVATION_NUMBER         number shown by 'aero reservations'
+
+example:
+  aero cancel R000001
+
+See 'aero help' for the list of all commands.

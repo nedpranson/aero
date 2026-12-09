@@ -1,0 +1,15 @@
+usage: aero passenger add [options]
+
+Add a passenger.
+
+options:
+  --first NAME               first name
+  --last NAME                last name
+  --document DOC             document number, must be unique
+  --birth YYYY-MM-DD         date of birth
+
+example:
+  aero passenger add --first Jane --last Doe --document P123456 \
+                     --birth 1990-04-12
+
+See 'aero help' for the list of all commands.

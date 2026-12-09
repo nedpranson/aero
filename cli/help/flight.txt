@@ -1,0 +1,19 @@
+usage: aero flight add [options]
+
+Add a flight.
+
+options:
+  --number NO                flight number, must be unique
+  --from CITY                departure city
+  --to CITY                  destination city
+  --distance KM              distance in kilometres, within the aircraft range
+  --date YYYY-MM-DD          departure date
+  --time HH:MM               departure time
+  --aircraft ID              registration of an existing aircraft
+
+example:
+  aero flight add --number AA100 --from Vilnius --to London \
+                  --distance 1700 --date 2026-12-20 --time 10:30 \
+                  --aircraft N123
+
+See 'aero help' for the list of all commands.

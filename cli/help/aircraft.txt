@@ -1,0 +1,27 @@
+usage: aero aircraft <add|edit|remove|search> [options]
+
+Manage the fleet.
+
+commands:
+  add                        Add an aircraft
+  edit                       Replace all details of an existing aircraft
+                             (every option is required)
+  remove                     Remove an aircraft
+  search MODEL               Find aircraft by a case-insensitive substring
+                             of the model
+
+options:
+  --id ID                    registration, must be unique
+  --model MODEL              aircraft model, e.g. "Boeing 737"
+  --economy N                number of economy seats
+  --business N               number of business seats
+  --fuel N                   fuel consumption
+  --range KM                 maximum range in kilometres
+
+Economy plus business seats must total 1 to 150.
+
+example:
+  aero aircraft add --id N123 --model "Boeing 737" --economy 138 \
+                    --business 12 --fuel 2.4 --range 5400
+
+See 'aero help' for the list of all commands.

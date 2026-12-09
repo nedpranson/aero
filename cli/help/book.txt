@@ -1,0 +1,13 @@
+usage: aero book [options]
+
+Book a passenger onto a flight.
+
+options:
+  --passenger DOC            document number of an existing passenger
+  --flight NO                number of an existing flight
+  --class economy|business   seat class
+
+example:
+  aero book --passenger P123456 --flight AA100 --class economy
+
+See 'aero help' for the list of all commands.

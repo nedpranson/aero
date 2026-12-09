@@ -1,0 +1,5 @@
+usage: aero reservations
+
+List all reservations.
+
+See 'aero help' for the list of all commands.
