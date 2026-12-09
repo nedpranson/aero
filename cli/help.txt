@@ -1,0 +1,11 @@
+Usage: aero ...
+
+Aero manages airline reservations, including aircraft, flights, passengers,
+bookings, seat assignments, pricing, and statistics.
+
+Examples:
+  aero ...
+
+ Other options:
+
+  --help    give this help list
