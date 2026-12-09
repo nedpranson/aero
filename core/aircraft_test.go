@@ -41,15 +41,42 @@ func TestAddAircraftPersists(t *testing.T) {
 		t.Fatal("added aircraft with more than 150 seats")
 	}
 
+	edited, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	got := edited.SearchAircraft("boeing")
+	if len(got) != 1 {
+		t.Fatalf("search before edit = %+v, want 1 aircraft", got)
+	}
+
+	editedAircraft, err := edited.EditAircraft(Aircraft{
+		ID: "N123", Model: "Boeing 737 MAX", EconomySeats: 120,
+		BusinessSeats: 10, FuelConsumption: 2.2, MaxRange: 6000,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if editedAircraft.TotalSeats() != 130 {
+		t.Fatalf("edited total seats = %d, want 130", editedAircraft.TotalSeats())
+	}
+
+	matches := edited.SearchAircraft("MAX")
+	if len(matches) != 1 || matches[0].ID != "N123" {
+		t.Fatalf("search edited aircraft = %+v, want N123", matches)
+	}
+
+	err = edited.RemoveAircraft("n123")
+	if err != nil {
+		t.Fatal(err)
+	}
+
 	reopened, err := Open(path)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(reopened.state.Aircraft) != 1 {
-		t.Fatalf("reopened aircraft = %d, want 1", len(reopened.state.Aircraft))
-	}
-	got := reopened.state.Aircraft[0]
-	if got != aircraft {
-		t.Fatalf("reopened aircraft = %+v, want %+v", got, aircraft)
+	if len(reopened.state.Aircraft) != 0 {
+		t.Fatalf("reopened aircraft = %d, want 0", len(reopened.state.Aircraft))
 	}
 }

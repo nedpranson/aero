@@ -13,6 +13,17 @@ func (a Aircraft) TotalSeats() int {
 	return a.EconomySeats + a.BusinessSeats
 }
 
+type Flight struct {
+	Number     string  `json:"number"`
+	From       string  `json:"from"`
+	To         string  `json:"to"`
+	Distance   float64 `json:"distance"`
+	Date       string  `json:"date"`
+	Time       string  `json:"time"`
+	AircraftID string  `json:"aircraftID"`
+}
+
 type State struct {
 	Aircraft []Aircraft `json:"aircraft"`
+	Flights  []Flight   `json:"flights"`
 }
