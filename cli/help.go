@@ -3,6 +3,8 @@ package cli
 import (
 	"embed"
 	"fmt"
+
+	"aero/core/assert"
 )
 
 //go:embed help/*.txt
@@ -10,10 +12,10 @@ var helpFiles embed.FS
 
 func printHelp(name string) {
 	path := "help/" + name + ".txt"
+
 	text, err := helpFiles.ReadFile(path)
-	if err != nil {
-		panic(fmt.Sprintf("missing help text %s: %v", path, err))
-	}
+	assert.NoError(err, "missing help text "+path)
+
 	fmt.Print(string(text))
 }
 

@@ -7,6 +7,7 @@ func Run(args []string) error {
 		printHelp("aero")
 		return nil
 	}
+
 	switch args[0] {
 	case "help":
 		return runHelp(args[1:])
@@ -34,6 +35,7 @@ func runHelp(args []string) error {
 		printHelp("aero")
 		return nil
 	}
+
 	switch args[0] {
 	case "aircraft", "flight", "passenger", "book", "cancel", "reservations", "stats":
 		printHelp(args[0])
@@ -48,8 +50,11 @@ func runAircraft(args []string) error {
 		printHelp("aircraft")
 		return nil
 	}
+
 	switch args[0] {
-	case "add", "edit", "remove", "search":
+	case "add":
+		return runAircraftAdd(args[1:])
+	case "edit", "remove", "search":
 		return nil
 	default:
 		return fmt.Errorf("unknown aircraft command %q", args[0])
@@ -61,9 +66,11 @@ func runFlight(args []string) error {
 		printHelp("flight")
 		return nil
 	}
+
 	if args[0] != "add" {
 		return fmt.Errorf("unknown flight command %q", args[0])
 	}
+
 	return nil
 }
 
@@ -72,8 +79,10 @@ func runPassenger(args []string) error {
 		printHelp("passenger")
 		return nil
 	}
+
 	if args[0] != "add" {
 		return fmt.Errorf("unknown passenger command %q", args[0])
 	}
+
 	return nil
 }
