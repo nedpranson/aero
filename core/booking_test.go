@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestBookTicketAssignsSeatsAndPersists(t *testing.T) {
+func TestBookAndCancelPersistence(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "aero-data.json")
 	airline, err := Open(path)
 	if err != nil {
@@ -64,14 +64,28 @@ func TestBookTicketAssignsSeatsAndPersists(t *testing.T) {
 		t.Fatal("booked an invalid class")
 	}
 
+	cancelled, err := airline.CancelReservation("r000001")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cancelled != economy {
+		t.Fatalf("cancelled reservation = %+v, want %+v", cancelled, economy)
+	}
+
+	if _, err := airline.CancelReservation("R999999"); err == nil {
+		t.Fatal("cancelled an unknown reservation")
+	}
+
+	reservations := airline.Reservations()
+	if len(reservations) != 1 || reservations[0] != business {
+		t.Fatalf("reservations = %+v, want only %+v", reservations, business)
+	}
+
 	reopened, err := Open(path)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(reopened.state.Reservations) != 2 {
-		t.Fatalf("reopened reservations = %d, want 2", len(reopened.state.Reservations))
-	}
-	if reopened.state.Reservations[0] != economy || reopened.state.Reservations[1] != business {
+	if len(reopened.state.Reservations) != 1 || reopened.state.Reservations[0] != business {
 		t.Fatalf("reopened reservations = %+v", reopened.state.Reservations)
 	}
 }

@@ -21,9 +21,9 @@ func Run(args []string) error {
 	case "book":
 		return runBook(args[1:])
 	case "cancel":
-		return printHelpIfRequested(args[1:], "cancel")
+		return runCancel(args[1:])
 	case "reservations":
-		return printHelpIfRequested(args[1:], "reservations")
+		return runReservations(args[1:])
 	case "stats":
 		return printHelpIfRequested(args[1:], "stats")
 	default:

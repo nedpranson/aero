@@ -260,6 +260,36 @@ func (a *Airline) nextReservationNumber() string {
 	}
 }
 
+func (a *Airline) CancelReservation(number string) (Reservation, error) {
+	index := a.reservationIndex(number)
+	if index < 0 {
+		return Reservation{}, fmt.Errorf("reservation %s not found", strings.TrimSpace(number))
+	}
+
+	reservation := a.state.Reservations[index]
+	a.state.Reservations = append(a.state.Reservations[:index], a.state.Reservations[index+1:]...)
+
+	err := a.save()
+	if err != nil {
+		return Reservation{}, err
+	}
+
+	return reservation, nil
+}
+
+func (a *Airline) Reservations() []Reservation {
+	return a.state.Reservations
+}
+
+func (a *Airline) reservationIndex(number string) int {
+	for i, reservation := range a.state.Reservations {
+		if strings.EqualFold(reservation.Number, strings.TrimSpace(number)) {
+			return i
+		}
+	}
+	return -1
+}
+
 func (a *Airline) save() error {
 	return saveState(a.path, a.state)
 }
