@@ -19,7 +19,7 @@ func Run(args []string) error {
 	case "passenger":
 		return runPassenger(args[1:])
 	case "book":
-		return printHelpIfRequested(args[1:], "book")
+		return runBook(args[1:])
 	case "cancel":
 		return printHelpIfRequested(args[1:], "cancel")
 	case "reservations":
@@ -64,17 +64,4 @@ func runAircraft(args []string) error {
 	default:
 		return fmt.Errorf("unknown aircraft command %q", args[0])
 	}
-}
-
-func runPassenger(args []string) error {
-	if len(args) == 0 || isHelp(args[0]) {
-		printHelp("passenger")
-		return nil
-	}
-
-	if args[0] != "add" {
-		return fmt.Errorf("unknown passenger command %q", args[0])
-	}
-
-	return nil
 }

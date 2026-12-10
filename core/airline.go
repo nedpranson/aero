@@ -141,6 +141,125 @@ func (a *Airline) flightIndex(number string) int {
 	return -1
 }
 
+func (a *Airline) AddPassenger(passenger Passenger) (Passenger, error) {
+	passenger.FirstName = strings.TrimSpace(passenger.FirstName)
+	passenger.LastName = strings.TrimSpace(passenger.LastName)
+	passenger.DocumentNumber = strings.TrimSpace(passenger.DocumentNumber)
+	passenger.BirthDate = strings.TrimSpace(passenger.BirthDate)
+
+	if passenger.FirstName == "" || passenger.LastName == "" || passenger.DocumentNumber == "" || passenger.BirthDate == "" {
+		return Passenger{}, fmt.Errorf("first name, last name, document number and birth date are required")
+	}
+
+	if a.passengerIndex(passenger.DocumentNumber) >= 0 {
+		return Passenger{}, fmt.Errorf("passenger with document %s already exists", passenger.DocumentNumber)
+	}
+
+	a.state.Passengers = append(a.state.Passengers, passenger)
+
+	err := a.save()
+	if err != nil {
+		return Passenger{}, err
+	}
+
+	return passenger, nil
+}
+
+func (a *Airline) passengerIndex(document string) int {
+	for i, passenger := range a.state.Passengers {
+		if strings.EqualFold(passenger.DocumentNumber, strings.TrimSpace(document)) {
+			return i
+		}
+	}
+	return -1
+}
+
+func (a *Airline) BookTicket(document, flightNumber, rawClass string) (Reservation, error) {
+	class, err := ParseClass(rawClass)
+	if err != nil {
+		return Reservation{}, err
+	}
+
+	passengerIndex := a.passengerIndex(document)
+	if passengerIndex < 0 {
+		return Reservation{}, fmt.Errorf("passenger %s not found", strings.TrimSpace(document))
+	}
+
+	flightIndex := a.flightIndex(flightNumber)
+	if flightIndex < 0 {
+		return Reservation{}, fmt.Errorf("flight %s not found", strings.TrimSpace(flightNumber))
+	}
+	flight := a.state.Flights[flightIndex]
+
+	aircraftIndex := a.aircraftIndex(flight.AircraftID)
+	if aircraftIndex < 0 {
+		return Reservation{}, fmt.Errorf("flight %s has no aircraft", flight.Number)
+	}
+	aircraft := a.state.Aircraft[aircraftIndex]
+
+	used := make(map[string]bool)
+	booked, classBooked := 0, 0
+	for _, reservation := range a.state.Reservations {
+		if !strings.EqualFold(reservation.FlightNumber, flight.Number) {
+			continue
+		}
+		used[reservation.Seat] = true
+		booked++
+		if reservation.Class == class {
+			classBooked++
+		}
+	}
+
+	classSeats := aircraft.EconomySeats
+	if class == Business {
+		classSeats = aircraft.BusinessSeats
+	}
+	if classBooked >= classSeats {
+		return Reservation{}, fmt.Errorf("no %s seats available on flight %s", class, flight.Number)
+	}
+
+	seat, err := assignSeat(aircraft, class, used)
+	if err != nil {
+		return Reservation{}, err
+	}
+
+	// Occupancy is measured before this ticket is added.
+	occupancy := float64(booked) / float64(aircraft.TotalSeats())
+	reservation := Reservation{
+		Number:            a.nextReservationNumber(),
+		PassengerDocument: a.state.Passengers[passengerIndex].DocumentNumber,
+		FlightNumber:      flight.Number,
+		Class:             class,
+		Price:             CalculatePrice(flight.Distance, class, occupancy),
+		Seat:              seat,
+	}
+
+	a.state.Reservations = append(a.state.Reservations, reservation)
+
+	err = a.save()
+	if err != nil {
+		return Reservation{}, err
+	}
+
+	return reservation, nil
+}
+
+func (a *Airline) nextReservationNumber() string {
+	for n := len(a.state.Reservations) + 1; ; n++ {
+		number := fmt.Sprintf("R%06d", n)
+		exists := false
+		for _, reservation := range a.state.Reservations {
+			if strings.EqualFold(reservation.Number, number) {
+				exists = true
+				break
+			}
+		}
+		if !exists {
+			return number
+		}
+	}
+}
+
 func (a *Airline) save() error {
 	return saveState(a.path, a.state)
 }
