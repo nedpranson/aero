@@ -1,4 +1,4 @@
-usage: aero book [options]
+usage: aero book --passenger DOC --flight NO --class economy|business
 
 Book a passenger onto a flight.
 

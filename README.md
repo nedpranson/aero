@@ -5,15 +5,17 @@ Minimal airline reservation CLI.
 ## Usage
 
 ```sh
-./bin/aero <command> <action> [options]
+aero <command> <action> [options]
 ```
 
 ## Build and run
 
 ```sh
-make build
-./bin/aero help
+make build      # build
+./bin/aero help # run
 ```
+
+Usage: `./bin/aero <command> [action] [options]`
 
 Data is stored as `aero-data.json` in the current directory.
 
