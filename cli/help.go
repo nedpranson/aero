@@ -22,10 +22,3 @@ func printHelp(name string) {
 func isHelp(arg string) bool {
 	return arg == "-h" || arg == "--help"
 }
-
-func printHelpIfRequested(args []string, name string) error {
-	if len(args) > 0 && isHelp(args[0]) {
-		printHelp(name)
-	}
-	return nil
-}

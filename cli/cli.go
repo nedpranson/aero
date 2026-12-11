@@ -25,7 +25,7 @@ func Run(args []string) error {
 	case "reservations":
 		return runReservations(args[1:])
 	case "stats":
-		return printHelpIfRequested(args[1:], "stats")
+		return runStats(args[1:])
 	default:
 		return fmt.Errorf("unknown command %q; run 'aero help'", args[0])
 	}
