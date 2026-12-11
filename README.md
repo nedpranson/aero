@@ -15,8 +15,6 @@ make build      # build
 ./bin/aero help # run
 ```
 
-Usage: `./bin/aero <command> [action] [options]`
-
 Data is stored as `aero-data.json` in the current directory.
 
 ---
