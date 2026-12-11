@@ -67,7 +67,7 @@ func TestAddAircraftPersists(t *testing.T) {
 		t.Fatalf("search edited aircraft = %+v, want N123", matches)
 	}
 
-	err = edited.RemoveAircraft("n123")
+	_, err = edited.RemoveAircraft("n123")
 	if err != nil {
 		t.Fatal(err)
 	}

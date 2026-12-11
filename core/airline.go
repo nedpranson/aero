@@ -2,6 +2,7 @@ package core
 
 import (
 	"fmt"
+	"math"
 	"strings"
 )
 
@@ -67,17 +68,23 @@ func (a *Airline) EditAircraft(aircraft Aircraft) (Aircraft, error) {
 	return aircraft, nil
 }
 
-func (a *Airline) RemoveAircraft(id string) error {
+func (a *Airline) RemoveAircraft(id string) (Aircraft, error) {
 	id = strings.TrimSpace(id)
 
 	index := a.aircraftIndex(id)
 	if index < 0 {
-		return fmt.Errorf("aircraft %s not found", id)
+		return Aircraft{}, fmt.Errorf("aircraft %s not found", id)
 	}
 
+	aircraft := a.state.Aircraft[index]
 	a.state.Aircraft = append(a.state.Aircraft[:index], a.state.Aircraft[index+1:]...)
 
-	return a.save()
+	err := a.save()
+	if err != nil {
+		return Aircraft{}, err
+	}
+
+	return aircraft, nil
 }
 
 func (a *Airline) SearchAircraft(model string) []Aircraft {
@@ -230,7 +237,7 @@ func (a *Airline) BookTicket(document, flightNumber, rawClass string) (Reservati
 		PassengerDocument: a.state.Passengers[passengerIndex].DocumentNumber,
 		FlightNumber:      flight.Number,
 		Class:             class,
-		Price:             CalculatePrice(flight.Distance, class, occupancy),
+		Price:             calculatePrice(flight.Distance, class, occupancy),
 		Seat:              seat,
 	}
 
@@ -247,14 +254,7 @@ func (a *Airline) BookTicket(document, flightNumber, rawClass string) (Reservati
 func (a *Airline) nextReservationNumber() string {
 	for n := len(a.state.Reservations) + 1; ; n++ {
 		number := fmt.Sprintf("R%06d", n)
-		exists := false
-		for _, reservation := range a.state.Reservations {
-			if strings.EqualFold(reservation.Number, number) {
-				exists = true
-				break
-			}
-		}
-		if !exists {
+		if a.reservationIndex(number) < 0 {
 			return number
 		}
 	}
@@ -315,4 +315,15 @@ func validateAircraft(aircraft Aircraft) error {
 		return fmt.Errorf("fuel consumption and range must be greater than zero")
 	}
 	return nil
+}
+
+func calculatePrice(distance float64, class Class, occupancy float64) float64 {
+	price := distance * 0.12
+	if class == Business {
+		price *= 2
+	}
+	if occupancy > 0.80 {
+		price *= 1.25
+	}
+	return math.Round(price*100) / 100
 }

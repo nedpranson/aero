@@ -110,12 +110,12 @@ func runAircraftRemove(args []string) error {
 		return err
 	}
 
-	err = airline.RemoveAircraft(*id)
+	aircraft, err := airline.RemoveAircraft(*id)
 	if err != nil {
 		return err
 	}
 
-	fmt.Printf("Removed aircraft %s.\n", *id)
+	fmt.Printf("Removed aircraft %s.\n", aircraft.ID)
 
 	return nil
 }

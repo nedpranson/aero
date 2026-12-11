@@ -13,7 +13,6 @@ func Run(args []string) error {
 		return runHelp(args[1:])
 	case "aircraft":
 		return runAircraft(args[1:])
-
 	case "flight":
 		return runFlight(args[1:])
 	case "passenger":

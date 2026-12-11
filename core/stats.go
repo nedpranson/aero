@@ -35,9 +35,9 @@ func (a *Airline) Statistics() Statistics {
 	totalCapacity, totalOccupied := 0, 0
 
 	for _, flight := range a.state.Flights {
-		aircraftIndex := a.aircraftIndex(flight.AircraftID)
-		if aircraftIndex >= 0 {
-			totalCapacity += a.state.Aircraft[aircraftIndex].TotalSeats()
+		index := a.aircraftIndex(flight.AircraftID)
+		if index >= 0 {
+			totalCapacity += a.state.Aircraft[index].TotalSeats()
 		}
 	}
 
